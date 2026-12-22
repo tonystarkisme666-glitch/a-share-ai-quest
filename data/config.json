@@ -1,0 +1,181 @@
+{
+  "project_name": "A股1万元AI真实行情模拟炒股·升级打怪",
+  "version": "0.1.0",
+  "timezone": "Asia/Shanghai",
+  "initial_capital": 10000.00,
+  "currency": "CNY",
+  "schedule": {
+    "cron_utc": "35 3,7 * * 1-5",
+    "runs_bjt": ["11:35", "15:35"],
+    "repo_settlement_run_bjt": "15:35"
+  },
+  "data_sources": {
+    "preferred_order": ["tencent", "eastmoney", "sina"],
+    "timeout_sec": 8,
+    "max_retries": 2,
+    "cross_check_max_diff_pct": 0.005
+  },
+  "buckets": {
+    "aggressive": {
+      "label": "激进进攻仓",
+      "target_weight": 0.40,
+      "symbols": ["sh512480", "sz159819", "sh588000"]
+    },
+    "core": {
+      "label": "稳健中军仓",
+      "target_weight": 0.35,
+      "symbols": ["sh510300", "sh512050"]
+    },
+    "defensive": {
+      "label": "安全压舱仓",
+      "target_weight": 0.25,
+      "symbols": ["sh512890"],
+      "min_cash_cushion": 1000.00
+    }
+  },
+  "universe": [
+    {
+      "symbol": "sh000001",
+      "code": "000001",
+      "market": "sh",
+      "name": "上证指数",
+      "asset_type": "index",
+      "bucket": "index",
+      "limit_pct": null,
+      "lot_size": null
+    },
+    {
+      "symbol": "sz399006",
+      "code": "399006",
+      "market": "sz",
+      "name": "创业板指",
+      "asset_type": "index",
+      "bucket": "index",
+      "limit_pct": null,
+      "lot_size": null
+    },
+    {
+      "symbol": "sh000688",
+      "code": "000688",
+      "market": "sh",
+      "name": "科创50",
+      "asset_type": "index",
+      "bucket": "index",
+      "limit_pct": null,
+      "lot_size": null
+    },
+    {
+      "symbol": "sh000300",
+      "code": "000300",
+      "market": "sh",
+      "name": "沪深300",
+      "asset_type": "index",
+      "bucket": "index",
+      "limit_pct": null,
+      "lot_size": null
+    },
+    {
+      "symbol": "sh512480",
+      "code": "512480",
+      "market": "sh",
+      "name": "半导体ETF",
+      "asset_type": "etf",
+      "bucket": "aggressive",
+      "limit_pct": 0.10,
+      "lot_size": 100
+    },
+    {
+      "symbol": "sz159819",
+      "code": "159819",
+      "market": "sz",
+      "name": "人工智能ETF",
+      "asset_type": "etf",
+      "bucket": "aggressive",
+      "limit_pct": 0.10,
+      "lot_size": 100
+    },
+    {
+      "symbol": "sh588000",
+      "code": "588000",
+      "market": "sh",
+      "name": "科创50ETF",
+      "asset_type": "etf",
+      "bucket": "aggressive",
+      "limit_pct": 0.20,
+      "lot_size": 100
+    },
+    {
+      "symbol": "sh510300",
+      "code": "510300",
+      "market": "sh",
+      "name": "沪深300ETF",
+      "asset_type": "etf",
+      "bucket": "core",
+      "limit_pct": 0.10,
+      "lot_size": 100
+    },
+    {
+      "symbol": "sh512050",
+      "code": "512050",
+      "market": "sh",
+      "name": "中证A500ETF",
+      "asset_type": "etf",
+      "bucket": "core",
+      "limit_pct": 0.10,
+      "lot_size": 100
+    },
+    {
+      "symbol": "sh512890",
+      "code": "512890",
+      "market": "sh",
+      "name": "红利低波ETF",
+      "asset_type": "etf",
+      "bucket": "defensive",
+      "limit_pct": 0.10,
+      "lot_size": 100
+    },
+    {
+      "symbol": "sh204001",
+      "code": "204001",
+      "market": "sh",
+      "name": "GC001国债逆回购",
+      "asset_type": "repo",
+      "bucket": "repo",
+      "limit_pct": null,
+      "lot_size": null
+    }
+  ],
+  "fees": {
+    "etf": {
+      "commission_rate": 0.00005,
+      "commission_min": 0.10,
+      "stamp_duty_sell_rate": 0.0,
+      "transfer_fee_rate": 0.0
+    },
+    "stock": {
+      "commission_rate": 0.00015,
+      "commission_min": 5.00,
+      "stamp_duty_sell_rate": 0.0005,
+      "transfer_fee_rate": 0.00001
+    },
+    "repo": {
+      "enabled": true,
+      "min_cash": 1000.00,
+      "commission_rate": 0.00001,
+      "commission_min": 0.0
+    }
+  },
+  "rules": {
+    "stop_loss_aggressive_pct": -0.05,
+    "take_profit_low_pct": 0.085,
+    "take_profit_high_pct": 0.10,
+    "rebalance_drift_pct": 0.05
+  },
+  "levels": [
+    { "level": 1, "title": "新手起航", "min_profit": 0.0, "min_return_pct": 0.0, "target_nav": 10000.0 },
+    { "level": 2, "title": "站稳水面", "min_profit": 200.0, "min_return_pct": 0.02, "target_nav": 10200.0 },
+    { "level": 3, "title": "小有所成", "min_profit": 500.0, "min_return_pct": 0.05, "target_nav": 10500.0 },
+    { "level": 4, "title": "稳健猎手", "min_profit": 1000.0, "min_return_pct": 0.10, "target_nav": 11000.0 },
+    { "level": 5, "title": "年度通关", "min_profit": 1500.0, "min_return_pct": 0.15, "target_nav": 11500.0 }
+  ]
+}

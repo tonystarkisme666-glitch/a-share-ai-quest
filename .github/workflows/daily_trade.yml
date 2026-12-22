@@ -1,0 +1,123 @@
+name: A-Share Daily AI Trading Cycle & Deploy
+
+on:
+  schedule:
+    # UTC 03:35 = BJT 11:35 (midday), UTC 07:35 = BJT 15:35 (close), Mon-Fri
+    - cron: '35 3,7 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '运行模式（auto 自动识别午盘/收盘）'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - midday
+          - close
+          - patrol
+      force_trading_day:
+        description: '强制视为交易日运行（仅测试用，周末/节假日可勾选）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: a-share-daily-cycle
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    name: Fetch Real Quotes & Run Ledger Engine
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run deterministic engine unit tests
+        env:
+          PYTHONUTF8: '1'
+        run: python -m unittest discover -s tests -v
+
+      - name: Run real-data A-share trading cycle
+        env:
+          PYTHONUTF8: '1'
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
+          EXTRA_ARGS=""
+          if [ "${{ github.event.inputs.force_trading_day }}" = "true" ]; then
+            EXTRA_ARGS="--force-trading-day"
+          fi
+          echo "Running mode=${MODE} extra=${EXTRA_ARGS}"
+          python engine/run_trading_cycle.py --mode "${MODE}" ${EXTRA_ARGS}
+
+      - name: Commit & push updated ledger if changed
+        id: commit
+        run: |
+          if [ -n "$(git status --porcelain data/ web/public/data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/ web/public/data/
+            git commit -m "chore(ledger): auto update A-share ledger [skip ci]"
+            git push origin HEAD
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No ledger changes detected."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    name: Build & Deploy Web App to GitHub Pages
+    needs: trade
+    if: always() && needs.trade.result == 'success' && (needs.trade.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest branch with updated ledger
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync ledger JSON and build web app
+        run: |
+          mkdir -p web/public/data
+          cp -f data/*.json web/public/data/
+          cd web
+          npm install --no-audit --no-fund --legacy-peer-deps
+          npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

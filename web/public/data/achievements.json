@@ -1,0 +1,131 @@
+{
+  "updated_at": "2026-12-22T20:12:31+08:00",
+  "initial_capital": "10000.00",
+  "total_assets": "9814.02",
+  "net_assets_after_exit_fee": "9813.42",
+  "hp_pct": "81.40",
+  "shield_rmb": "0.00",
+  "shield_pct": "0.00",
+  "unlocked_count": 1,
+  "total_badges": 8,
+  "level": 1,
+  "title": "新手起航",
+  "current_profit_rmb": "-186.58",
+  "current_level_target_nav": "10000.00",
+  "next_level": 2,
+  "next_title": "站稳水面",
+  "next_level_target_nav": "10200.00",
+  "gap_rmb_to_next": "386.58",
+  "level_progress_pct": "0.00",
+  "levels_roadmap": [
+    {
+      "level": 1,
+      "title": "新手起航",
+      "min_profit": 0.0,
+      "min_return_pct": 0.0,
+      "target_nav": 10000.0
+    },
+    {
+      "level": 2,
+      "title": "站稳水面",
+      "min_profit": 200.0,
+      "min_return_pct": 0.02,
+      "target_nav": 10200.0
+    },
+    {
+      "level": 3,
+      "title": "小有所成",
+      "min_profit": 500.0,
+      "min_return_pct": 0.05,
+      "target_nav": 10500.0
+    },
+    {
+      "level": 4,
+      "title": "稳健猎手",
+      "min_profit": 1000.0,
+      "min_return_pct": 0.1,
+      "target_nav": 11000.0
+    },
+    {
+      "level": 5,
+      "title": "年度通关",
+      "min_profit": 1500.0,
+      "min_return_pct": 0.15,
+      "target_nav": 11500.0
+    }
+  ],
+  "badges": [
+    {
+      "id": "first_voyage",
+      "name": "新手起航",
+      "icon": "rocket",
+      "desc": "完成首笔真实行情模拟买入建仓",
+      "unlocked": true,
+      "progress": "1/1",
+      "unlocked_at": "2026-12-22T00:50:52+08:00"
+    },
+    {
+      "id": "iron_risk_control",
+      "name": "铁血风控",
+      "icon": "shield-alert",
+      "desc": "触发并严格执行一次激进仓硬止损（-5%）",
+      "unlocked": false,
+      "progress": "0/1",
+      "unlocked_at": null
+    },
+    {
+      "id": "precision_harvest",
+      "name": "精准落袋",
+      "icon": "target",
+      "desc": "单笔真实卖出止盈收益率达到 +10% 及以上",
+      "unlocked": false,
+      "progress": "0/1",
+      "unlocked_at": null
+    },
+    {
+      "id": "bear_shield",
+      "name": "逆市盾牌",
+      "icon": "shield-check",
+      "desc": "沪深300或上证单日跌超1.5%，当日账户回撤小于0.5%或翻红",
+      "unlocked": false,
+      "progress": "0/1",
+      "unlocked_at": null
+    },
+    {
+      "id": "compound_streak_20",
+      "name": "复利打卡",
+      "icon": "calendar-check",
+      "desc": "真实行情连续自动运行满 20 个交易日",
+      "unlocked": false,
+      "progress": "2/20",
+      "unlocked_at": null
+    },
+    {
+      "id": "zen_holder",
+      "name": "定力大师",
+      "icon": "anchor",
+      "desc": "连续 5 次 AI 巡检保持零换手锁仓待涨",
+      "unlocked": false,
+      "progress": "1/5",
+      "unlocked_at": null
+    },
+    {
+      "id": "repo_harvester",
+      "name": "逆回购羊毛党",
+      "icon": "coins",
+      "desc": "GC001 国债逆回购累计净利息达到 ¥1.00",
+      "unlocked": false,
+      "progress": "¥0.02/¥1.00",
+      "unlocked_at": null
+    },
+    {
+      "id": "alpha_hunter",
+      "name": "跑赢沪深300",
+      "icon": "trophy",
+      "desc": "运行满 5 个交易日且累计跑赢沪深300超 +2.0%",
+      "unlocked": false,
+      "progress": "-1.08%/+2.00% (2/5日)",
+      "unlocked_at": null
+    }
+  ]
+}

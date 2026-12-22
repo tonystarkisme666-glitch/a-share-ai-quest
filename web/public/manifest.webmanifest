@@ -1,0 +1,18 @@
+{
+  "name": "A股1万元AI真实行情模拟炒股·升级打怪",
+  "short_name": "AI模拟炒股",
+  "description": "100%真实A股行情驱动的1万元AI全自动模拟炒股与RPG升级打怪账本",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f9",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
