@@ -83,14 +83,11 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-  deploy:
-    name: Build & Deploy Web App to GitHub Pages
+  build:
+    name: Build Web App
     needs: trade
     if: always() && needs.trade.result == 'success' && (needs.trade.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout latest branch with updated ledger
         uses: actions/checkout@v4
@@ -116,8 +113,19 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages
           path: web/dist
 
+  deploy:
+    name: Deploy Web App to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
