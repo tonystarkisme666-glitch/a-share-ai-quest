@@ -12,7 +12,7 @@ import { useLedgerData } from './hooks/useLedgerData';
 type MobileTab = 'overview' | 'holdings' | 'quest' | 'briefs';
 
 export function App() {
-  const { data, loading, refreshing, error, reload } = useLedgerData();
+  const { data, loading, refreshing, error, liveState, reload } = useLedgerData();
   const [viewMode, setViewMode] = useState<'phone' | 'desktop'>('phone');
   const [cnColors, setCnColors] = useState(true);
   const [mobileTab, setMobileTab] = useState<MobileTab>('overview');
@@ -70,6 +70,7 @@ export function App() {
         <TopStatusBar
           snapshot={data.snapshot}
           lastUpdated={data.portfolio.last_updated}
+          liveState={liveState}
           viewMode={viewMode}
           onToggleView={() => setViewMode((v) => (v === 'phone' ? 'desktop' : 'phone'))}
           cnColors={cnColors}

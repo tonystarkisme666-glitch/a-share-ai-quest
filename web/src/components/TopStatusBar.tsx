@@ -1,10 +1,12 @@
-import { Monitor, RefreshCw, ShieldCheck, Smartphone, ArrowLeftRight } from 'lucide-react';
+import { AlertTriangle, Monitor, RefreshCw, ShieldCheck, Smartphone, ArrowLeftRight } from 'lucide-react';
+import type { LiveQuoteState } from '../hooks/useLedgerData';
 import type { MarketSnapshot } from '../types';
 import { fmtBeijingMinute, fmtPct, fmtSourceLabel, getDeltaTextClass } from '../utils/format';
 
 interface TopStatusBarProps {
   snapshot: MarketSnapshot;
   lastUpdated: string;
+  liveState: LiveQuoteState;
   viewMode: 'phone' | 'desktop';
   onToggleView: () => void;
   cnColors: boolean;
@@ -22,6 +24,7 @@ const INDEX_SYMBOLS = [
 export function TopStatusBar({
   snapshot,
   lastUpdated,
+  liveState,
   viewMode,
   onToggleView,
   cnColors,
@@ -31,7 +34,28 @@ export function TopStatusBar({
 }: TopStatusBarProps) {
   const repoQuote = snapshot.quotes['sh204001'];
   const sseQuote = snapshot.quotes['sh000001'];
-  const quoteTime = sseQuote?.quote_time ? sseQuote.quote_time.slice(0, 16) : fmtBeijingMinute(snapshot.fetched_at);
+  const quoteTime = sseQuote?.quote_time ? sseQuote.quote_time.slice(0, 19) : fmtBeijingMinute(snapshot.fetched_at);
+  const liveTimeShort = liveState.fetchedAt ? liveState.fetchedAt.slice(11, 19) : '';
+  const sourceText =
+    liveState.source !== null
+      ? `${fmtSourceLabel(liveState.source)}直连`
+      : `${fmtSourceLabel(snapshot.source_used)}${snapshot.cross_check_all_ok ? ' · 双源已验' : ''}`;
+  const dotClass =
+    liveState.status === 'live_trading'
+      ? 'bg-emerald-500 animate-pulse shadow-[0_0_0_3px_rgba(16,185,129,0.28)]'
+      : liveState.status === 'live_closed'
+      ? 'bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.18)]'
+      : liveState.status === 'error'
+      ? 'bg-amber-500 shadow-[0_0_0_3px_rgba(245,158,11,0.2)]'
+      : 'bg-sky-500 animate-pulse';
+  const liveBadgeText =
+    liveState.status === 'live_trading'
+      ? `盘中实时直连 · 15秒自动刷新${liveTimeShort ? ` (${liveTimeShort})` : ''}`
+      : liveState.status === 'live_closed'
+      ? `实时行情直连 · 当前休市${liveTimeShort ? ` (${liveTimeShort})` : ''}`
+      : liveState.status === 'error'
+      ? '实时直连异常 · 已回退云端快照'
+      : '正在直连实时行情...';
 
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-100">
@@ -40,7 +64,7 @@ export function TopStatusBar({
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]" />
+              <span className={`inline-flex h-2 w-2 rounded-full ${dotClass}`} />
               <h1 className="text-[15px] font-bold tracking-tight text-slate-900 whitespace-nowrap">
                 A股1万元AI模拟炒股
               </h1>
@@ -55,8 +79,7 @@ export function TopStatusBar({
               <span className="text-slate-300">|</span>
               <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                 <ShieldCheck className="h-3 w-3 text-emerald-600" />
-                {fmtSourceLabel(snapshot.source_used)}
-                {snapshot.cross_check_all_ok ? ' · 双源已验' : ''}
+                {sourceText}
               </span>
               {repoQuote && (
                 <>
@@ -133,10 +156,25 @@ export function TopStatusBar({
             );
           })}
         </div>
-        <div className="flex items-center justify-between text-[10px] text-slate-400 num px-0.5">
-          <span>行情快照基准：{quoteTime} 北京时间</span>
-          <span>100% 真实公开行情驱动 · 严禁模拟假价</span>
+        <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-500 num px-0.5">
+          <span>{liveBadgeText}</span>
+          <span>行情时间：{quoteTime} (BJT)</span>
         </div>
+        {liveState.status === 'error' && (
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10px] text-amber-800">
+            <span className="inline-flex items-center gap-1 min-w-0 truncate">
+              <AlertTriangle className="h-3 w-3 shrink-0" />
+              实时直连暂不可用，当前展示云端最近一次真实账本快照（绝不伪造价格）
+            </span>
+            <button
+              type="button"
+              onClick={onRefresh}
+              className="shrink-0 font-semibold underline hover:text-amber-950"
+            >
+              重试
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );
