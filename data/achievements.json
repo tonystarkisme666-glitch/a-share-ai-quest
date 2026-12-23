@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-22T20:12:31+08:00",
+  "updated_at": "2026-12-23T12:24:12+08:00",
   "initial_capital": "10000.00",
-  "total_assets": "9814.02",
-  "net_assets_after_exit_fee": "9813.42",
-  "hp_pct": "81.40",
+  "total_assets": "9782.32",
+  "net_assets_after_exit_fee": "9781.82",
+  "hp_pct": "78.23",
   "shield_rmb": "0.00",
   "shield_pct": "0.00",
-  "unlocked_count": 1,
+  "unlocked_count": 2,
   "total_badges": 8,
   "level": 1,
   "title": "新手起航",
-  "current_profit_rmb": "-186.58",
+  "current_profit_rmb": "-218.18",
   "current_level_target_nav": "10000.00",
   "next_level": 2,
   "next_title": "站稳水面",
   "next_level_target_nav": "10200.00",
-  "gap_rmb_to_next": "386.58",
+  "gap_rmb_to_next": "418.18",
   "level_progress_pct": "0.00",
   "levels_roadmap": [
     {
@@ -69,9 +69,9 @@
       "name": "铁血风控",
       "icon": "shield-alert",
       "desc": "触发并严格执行一次激进仓硬止损（-5%）",
-      "unlocked": false,
-      "progress": "0/1",
-      "unlocked_at": null
+      "unlocked": true,
+      "progress": "1/1",
+      "unlocked_at": "2026-12-23T12:24:12+08:00"
     },
     {
       "id": "precision_harvest",
@@ -97,7 +97,7 @@
       "icon": "calendar-check",
       "desc": "真实行情连续自动运行满 20 个交易日",
       "unlocked": false,
-      "progress": "2/20",
+      "progress": "3/20",
       "unlocked_at": null
     },
     {
@@ -106,7 +106,7 @@
       "icon": "anchor",
       "desc": "连续 5 次 AI 巡检保持零换手锁仓待涨",
       "unlocked": false,
-      "progress": "1/5",
+      "progress": "0/5",
       "unlocked_at": null
     },
     {
@@ -124,7 +124,7 @@
       "icon": "trophy",
       "desc": "运行满 5 个交易日且累计跑赢沪深300超 +2.0%",
       "unlocked": false,
-      "progress": "-1.08%/+2.00% (2/5日)",
+      "progress": "-1.16%/+2.00% (3/5日)",
       "unlocked_at": null
     }
   ]

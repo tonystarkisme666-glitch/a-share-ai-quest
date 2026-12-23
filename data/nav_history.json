@@ -36,5 +36,24 @@
     "sse_close": "3603.06",
     "sse_day_pct": "-0.58",
     "excess_return_pct": "-1.08"
+  },
+  {
+    "trade_date": "2026-12-23",
+    "session": "midday",
+    "updated_at": "2026-12-23T12:24:12+08:00",
+    "total_assets": "9782.32",
+    "net_assets_after_exit_fee": "9781.82",
+    "cash": "2543.52",
+    "nav": "0.9782",
+    "net_nav": "0.9782",
+    "daily_pnl": "-31.70",
+    "daily_return_pct": "-0.32",
+    "cumulative_return_pct": "-2.18",
+    "hs300_close": "3946.72",
+    "hs300_day_pct": "-0.25",
+    "hs300_nav": "0.9898",
+    "sse_close": "3591.56",
+    "sse_day_pct": "-0.32",
+    "excess_return_pct": "-1.16"
   }
 ]
