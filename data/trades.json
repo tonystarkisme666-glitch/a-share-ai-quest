@@ -297,5 +297,32 @@
     "reason": "收盘闲置现金 ¥4000.00 自动计提 GC001 年化 1.460% × 1天（毛息 ¥0.16，手续费 ¥0.04，实得 ¥0.12）",
     "source": "tencent",
     "quote_time": "2026-12-23 16:15:00"
+  },
+  {
+    "id": "T20261224-0012",
+    "trade_date": "2026-12-24",
+    "executed_at": "2026-12-24T12:25:01+08:00",
+    "session": "midday",
+    "side": "BUY",
+    "symbol": "sh512480",
+    "code": "512480",
+    "name": "半导体ETF",
+    "bucket": "aggressive",
+    "asset_type": "etf",
+    "lots": 51,
+    "shares": 5100,
+    "price": "0.747",
+    "gross_amount": "3809.70",
+    "commission": "0.19",
+    "stamp_duty": "0.00",
+    "transfer_fee": "0.00",
+    "total_fee": "0.19",
+    "net_cash_delta": "-3809.89",
+    "realized_pnl": null,
+    "realized_pnl_pct": null,
+    "rule_code": "RULE_REBALANCE",
+    "reason": "触发再平衡纪律：激进进攻仓占比 0.00% 低于目标 40.00% 达 -40.00pp，低吸 半导体ETF 51手（现价 ¥0.747）补齐配置",
+    "source": "tencent",
+    "quote_time": "2026-12-24 12:05:41"
   }
 ]
