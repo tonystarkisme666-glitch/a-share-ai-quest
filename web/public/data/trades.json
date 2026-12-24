@@ -324,5 +324,33 @@
     "reason": "触发再平衡纪律：激进进攻仓占比 0.00% 低于目标 40.00% 达 -40.00pp，低吸 半导体ETF 51手（现价 ¥0.747）补齐配置",
     "source": "tencent",
     "quote_time": "2026-12-24 12:05:41"
+  },
+  {
+    "id": "T20261224-0013",
+    "trade_date": "2026-12-24",
+    "executed_at": "2026-12-24T16:31:04+08:00",
+    "session": "close",
+    "side": "REPO_INTEREST",
+    "symbol": "sh204001",
+    "code": "204001",
+    "name": "GC001国债逆回购",
+    "bucket": "defensive",
+    "asset_type": "repo",
+    "lots": 1,
+    "shares": 1000,
+    "price": "1.350",
+    "gross_amount": "1000.00",
+    "commission": "0.01",
+    "stamp_duty": "0.00",
+    "transfer_fee": "0.00",
+    "total_fee": "0.01",
+    "net_cash_delta": "0.10",
+    "realized_pnl": "0.10",
+    "realized_pnl_pct": "0.0100",
+    "interest_days": 3,
+    "rule_code": "RULE_REPO_OVERNIGHT",
+    "reason": "收盘闲置现金 ¥1000.00 自动计提 GC001 年化 1.350% × 3天（毛息 ¥0.11，手续费 ¥0.01，实得 ¥0.10）",
+    "source": "tencent",
+    "quote_time": "2026-12-24 16:15:00"
   }
 ]
