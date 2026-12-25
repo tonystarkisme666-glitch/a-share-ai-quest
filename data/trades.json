@@ -352,5 +352,33 @@
     "reason": "收盘闲置现金 ¥1000.00 自动计提 GC001 年化 1.350% × 3天（毛息 ¥0.11，手续费 ¥0.01，实得 ¥0.10）",
     "source": "tencent",
     "quote_time": "2026-12-24 16:15:00"
+  },
+  {
+    "id": "T20261225-0014",
+    "trade_date": "2026-12-25",
+    "executed_at": "2026-12-25T23:03:27+08:00",
+    "session": "close",
+    "side": "REPO_INTEREST",
+    "symbol": "sh204001",
+    "code": "204001",
+    "name": "GC001国债逆回购",
+    "bucket": "defensive",
+    "asset_type": "repo",
+    "lots": 1,
+    "shares": 1000,
+    "price": "1.300",
+    "gross_amount": "1000.00",
+    "commission": "0.01",
+    "stamp_duty": "0.00",
+    "transfer_fee": "0.00",
+    "total_fee": "0.01",
+    "net_cash_delta": "0.03",
+    "realized_pnl": "0.03",
+    "realized_pnl_pct": "0.0030",
+    "interest_days": 1,
+    "rule_code": "RULE_REPO_OVERNIGHT",
+    "reason": "收盘闲置现金 ¥1000.00 自动计提 GC001 年化 1.300% × 1天（毛息 ¥0.04，手续费 ¥0.01，实得 ¥0.03）",
+    "source": "tencent",
+    "quote_time": "2026-12-25 16:15:00"
   }
 ]
