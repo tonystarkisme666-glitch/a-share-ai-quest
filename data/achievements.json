@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-24T16:31:04+08:00",
+  "updated_at": "2026-12-25T12:27:55+08:00",
   "initial_capital": "10000.00",
-  "total_assets": "9737.95",
-  "net_assets_after_exit_fee": "9737.46",
-  "hp_pct": "73.80",
+  "total_assets": "9618.45",
+  "net_assets_after_exit_fee": "9617.96",
+  "hp_pct": "61.85",
   "shield_rmb": "0.00",
   "shield_pct": "0.00",
   "unlocked_count": 2,
   "total_badges": 8,
   "level": 1,
   "title": "新手起航",
-  "current_profit_rmb": "-262.54",
+  "current_profit_rmb": "-382.04",
   "current_level_target_nav": "10000.00",
   "next_level": 2,
   "next_title": "站稳水面",
   "next_level_target_nav": "10200.00",
-  "gap_rmb_to_next": "462.54",
+  "gap_rmb_to_next": "582.04",
   "level_progress_pct": "0.00",
   "levels_roadmap": [
     {
@@ -97,7 +97,7 @@
       "icon": "calendar-check",
       "desc": "真实行情连续自动运行满 20 个交易日",
       "unlocked": false,
-      "progress": "4/20",
+      "progress": "5/20",
       "unlocked_at": null
     },
     {
@@ -106,7 +106,7 @@
       "icon": "anchor",
       "desc": "连续 5 次 AI 巡检保持零换手锁仓待涨",
       "unlocked": false,
-      "progress": "1/5",
+      "progress": "2/5",
       "unlocked_at": null
     },
     {
@@ -124,7 +124,7 @@
       "icon": "trophy",
       "desc": "运行满 5 个交易日且累计跑赢沪深300超 +2.0%",
       "unlocked": false,
-      "progress": "-1.17%/+2.00% (4/5日)",
+      "progress": "-1.89%/+2.00% (5/5日)",
       "unlocked_at": null
     }
   ]
