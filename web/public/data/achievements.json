@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-28T20:14:47+08:00",
+  "updated_at": "2026-12-29T19:31:26+08:00",
   "initial_capital": "10000.00",
-  "total_assets": "9544.01",
-  "net_assets_after_exit_fee": "9543.53",
-  "hp_pct": "54.40",
+  "total_assets": "9597.44",
+  "net_assets_after_exit_fee": "9596.96",
+  "hp_pct": "59.74",
   "shield_rmb": "0.00",
   "shield_pct": "0.00",
-  "unlocked_count": 2,
+  "unlocked_count": 3,
   "total_badges": 8,
   "level": 1,
   "title": "新手起航",
-  "current_profit_rmb": "-456.47",
+  "current_profit_rmb": "-403.04",
   "current_level_target_nav": "10000.00",
   "next_level": 2,
   "next_title": "站稳水面",
   "next_level_target_nav": "10200.00",
-  "gap_rmb_to_next": "656.47",
+  "gap_rmb_to_next": "603.04",
   "level_progress_pct": "0.00",
   "levels_roadmap": [
     {
@@ -97,7 +97,7 @@
       "icon": "calendar-check",
       "desc": "真实行情连续自动运行满 20 个交易日",
       "unlocked": false,
-      "progress": "6/20",
+      "progress": "7/20",
       "unlocked_at": null
     },
     {
@@ -105,9 +105,9 @@
       "name": "定力大师",
       "icon": "anchor",
       "desc": "连续 5 次 AI 巡检保持零换手锁仓待涨",
-      "unlocked": false,
-      "progress": "4/5",
-      "unlocked_at": null
+      "unlocked": true,
+      "progress": "5/5",
+      "unlocked_at": "2026-12-29T19:31:26+08:00"
     },
     {
       "id": "repo_harvester",
@@ -115,7 +115,7 @@
       "icon": "coins",
       "desc": "GC001 国债逆回购累计净利息达到 ¥1.00",
       "unlocked": false,
-      "progress": "¥0.30/¥1.00",
+      "progress": "¥0.33/¥1.00",
       "unlocked_at": null
     },
     {
@@ -124,7 +124,7 @@
       "icon": "trophy",
       "desc": "运行满 5 个交易日且累计跑赢沪深300超 +2.0%",
       "unlocked": false,
-      "progress": "-2.37%/+2.00% (6/5日)",
+      "progress": "-2.14%/+2.00% (7/5日)",
       "unlocked_at": null
     }
   ]
